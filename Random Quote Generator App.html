@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Quote Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#00F5FF,#7D2AE8);
+    transition:0.8s;
+}
+
+/* Animated Background */
+.bg span{
+    position:absolute;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.5),transparent);
+    filter:blur(5px);
+    animation:orbit 15s linear infinite;
+}
+
+.bg span:nth-child(2){animation-duration:20s;}
+.bg span:nth-child(3){animation-duration:12s;}
+.bg span:nth-child(4){animation-duration:18s;}
+.bg span:nth-child(5){animation-duration:25s;}
+
+@keyframes orbit{
+    from{
+        transform:rotate(0deg) translateX(300px) rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg) translateX(300px) rotate(-360deg);
+    }
+}
+
+/* Card */
+.container{
+    width:90%;
+    max-width:900px;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+    animation:floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    color:white;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+#themeName{
+    color:white;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+/* 3D Search */
+.search-container{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.search-icon{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:white;
+}
+
+#search{
+    width:100%;
+    padding:16px 20px 16px 50px;
+    border:none;
+    border-radius:20px;
+    outline:none;
+    color:white;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+#search::placeholder{
+    color:rgba(255,255,255,.8);
+}
+
+#search:focus{
+    box-shadow:
+    0 0 20px rgba(0,245,255,.6),
+    0 0 30px rgba(125,42,232,.6);
+}
+
+#quote{
+    color:white;
+    font-size:1.8rem;
+    min-height:120px;
+    line-height:1.7;
+}
+
+#author{
+    color:#ddd;
+    margin-top:15px;
+    font-style:italic;
+}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+button{
+    border:none;
+    padding:12px 20px;
+    border-radius:50px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(45deg,#00F5FF,#7D2AE8);
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+.footer{
+    color:white;
+    margin-top:20px;
+}
+
+@media(max-width:700px){
+    #quote{
+        font-size:1.3rem;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="container">
+
+<div class="top">
+<div id="clock"></div>
+<div id="views">Viewed: 0</div>
+</div>
+
+<h1>🚀  Quote Generator</h1>
+
+<div id="themeName">🎨 Cyber Neon</div>
+
+<div class="search-container">
+<span class="search-icon">🔍</span>
+<input id="search" placeholder="Search quotes or authors...">
+</div>
+
+<div id="quote"></div>
+<div id="author"></div>
+
+<div class="buttons">
+<button onclick="newQuote()">🎲 New Quote</button>
+<button onclick="copyQuote()">📋 Copy</button>
+<button onclick="shareQuote()">📤 Share</button>
+<button onclick="changeTheme()">🎨 Theme</button>
+<button onclick="favorite()">❤️ Favorite</button>
+</div>
+
+<div class="footer">
+Favorites: <span id="favs">0</span>
+</div>
+
+</div>
+
+<script>
+
+const quotes = [
+{text:"The future depends on what you do today.",author:"Mahatma Gandhi"},
+{text:"Believe you can and you're halfway there.",author:"Theodore Roosevelt"},
+{text:"Stay hungry, stay foolish.",author:"Steve Jobs"},
+{text:"Dream big and dare to fail.",author:"Norman Vaughan"},
+{text:"Success is not final, failure is not fatal.",author:"Winston Churchill"},
+{text:"Everything you've ever wanted is on the other side of fear.",author:"George Addair"},
+{text:"Great things never come from comfort zones.",author:"Anonymous"},
+{text:"Your limitation—it's only your imagination.",author:"Anonymous"}
+];
+
+const themes = [
+{name:"Cyber Neon",bg:"linear-gradient(135deg,#00F5FF,#7D2AE8)"},
+{name:"Ocean Blue",bg:"linear-gradient(135deg,#4FACFE,#00F2FE)"},
+{name:"Sunset",bg:"linear-gradient(135deg,#FF9966,#FF5E62)"},
+{name:"Matrix",bg:"linear-gradient(135deg,#11998E,#38EF7D)"},
+{name:"Dark Space",bg:"linear-gradient(135deg,#141E30,#243B55)"},
+{name:"Galaxy",bg:"linear-gradient(135deg,#FC466B,#3F5EFB)"}
+];
+
+let current = {};
+let views = 0;
+let favs = 0;
+let currentTheme = 0;
+
+function typeText(el,text){
+    el.innerHTML="";
+    let i=0;
+
+    const timer=setInterval(()=>{
+        el.innerHTML += text.charAt(i);
+        i++;
+
+        if(i>=text.length){
+            clearInterval(timer);
+        }
+    },20);
+}
+
+function newQuote(){
+
+    current = quotes[Math.floor(Math.random()*quotes.length)];
+
+    typeText(
+        document.getElementById("quote"),
+        '"' + current.text + '"'
+    );
+
+    document.getElementById("author").innerHTML =
+    "— " + current.author;
+
+    views++;
+    document.getElementById("views").innerHTML =
+    "Viewed: " + views;
+}
+
+function copyQuote(){
+
+    navigator.clipboard.writeText(
+        current.text + " - " + current.author
+    );
+
+    alert("Quote Copied!");
+}
+
+function shareQuote(){
+
+    if(navigator.share){
+        navigator.share({
+            title:"Quote",
+            text:current.text + " - " + current.author
+        });
+    }
+}
+
+function favorite(){
+    favs++;
+    document.getElementById("favs").innerHTML = favs;
+}
+
+function changeTheme(){
+
+    currentTheme =
+    (currentTheme + 1) % themes.length;
+
+    document.body.style.background =
+    themes[currentTheme].bg;
+
+    document.getElementById("themeName").innerHTML =
+    "🎨 " + themes[currentTheme].name;
+}
+
+function updateClock(){
+    document.getElementById("clock").innerHTML =
+    new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+/* Smart Search */
+document.getElementById("search")
+.addEventListener("input",function(){
+
+    const value = this.value.toLowerCase();
+
+    const results = quotes.filter(q =>
+        q.text.toLowerCase().includes(value) ||
+        q.author.toLowerCase().includes(value)
+    );
+
+    if(results.length){
+
+        const match =
+        results[Math.floor(Math.random()*results.length)];
+
+        current = match;
+
+        typeText(
+            document.getElementById("quote"),
+            '"' + match.text + '"'
+        );
+
+        document.getElementById("author").innerHTML =
+        "— " + match.author;
+    }
+});
+
+newQuote();
+
+</script>
+
+</body>
+</html>
