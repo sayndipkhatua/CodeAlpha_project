@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Fitness Tracker Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(-45deg,#0f172a,#1e293b,#312e81,#0f766e);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:100%;
+max-width:1300px;
+padding:30px;
+border-radius:30px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.15);
+box-shadow:
+0 20px 60px rgba(0,0,0,.5),
+inset 0 1px 1px rgba(255,255,255,.2);
+transition:.3s;
+transform-style:preserve-3d;
+}
+
+.title{
+text-align:center;
+font-size:3rem;
+color:white;
+margin-bottom:30px;
+font-weight:700;
+text-shadow:0 0 20px #38bdf8;
+}
+
+.form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-bottom:30px;
+}
+
+input,select{
+padding:15px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.12);
+color:white;
+font-size:15px;
+outline:none;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+option{
+color:black;
+}
+
+button{
+padding:15px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+background:linear-gradient(135deg,#3b82f6,#06b6d4);
+color:white;
+box-shadow:0 10px 30px rgba(59,130,246,.5);
+transition:.4s;
+}
+
+button:hover{
+transform:translateY(-5px);
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-bottom:30px;
+}
+
+.card{
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+text-align:center;
+color:white;
+transition:.5s;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.card:hover{
+transform:translateY(-12px) rotateX(8deg);
+}
+
+.card h3{
+font-size:18px;
+margin-bottom:15px;
+}
+
+.value{
+font-size:2.7rem;
+font-weight:700;
+color:#38bdf8;
+text-shadow:0 0 15px #38bdf8;
+}
+
+.progress{
+height:18px;
+background:rgba(255,255,255,.15);
+border-radius:50px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.bar{
+height:100%;
+width:0%;
+border-radius:50px;
+background:linear-gradient(90deg,#22c55e,#84cc16,#facc15);
+transition:1s;
+}
+
+.table-box{
+overflow:auto;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+color:white;
+}
+
+th{
+padding:15px;
+background:rgba(255,255,255,.1);
+}
+
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+tr:hover{
+background:rgba(255,255,255,.05);
+}
+
+.chart-box{
+margin-top:30px;
+padding:20px;
+background:rgba(255,255,255,.08);
+border-radius:25px;
+}
+
+footer{
+text-align:center;
+color:white;
+margin-top:25px;
+opacity:.8;
+}
+
+@media(max-width:768px){
+.title{
+font-size:2rem;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">🏋️ 3D Fitness Tracker Pro</h1>
+
+<div class="form">
+
+<input type="number" id="steps" placeholder="Daily Steps">
+
+<input type="number" id="calories" placeholder="Calories Burned">
+
+<input type="number" id="minutes" placeholder="Workout Minutes">
+
+<select id="exercise">
+<option>Running</option>
+<option>Walking</option>
+<option>Cycling</option>
+<option>Gym Workout</option>
+<option>Yoga</option>
+<option>Swimming</option>
+<option>Football</option>
+<option>Basketball</option>
+</select>
+
+<button onclick="addData()">➕ Add Activity</button>
+
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>🚶 Total Steps</h3>
+<div class="value" id="totalSteps">0</div>
+<div class="progress">
+<div class="bar" id="stepBar"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>🔥 Calories Burned</h3>
+<div class="value" id="totalCalories">0</div>
+<div class="progress">
+<div class="bar" id="calorieBar"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>⏱ Workout Minutes</h3>
+<div class="value" id="totalMinutes">0</div>
+<div class="progress">
+<div class="bar" id="minuteBar"></div>
+</div>
+</div>
+
+</div>
+
+<div class="table-box">
+<table>
+
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Steps</th>
+<th>Calories</th>
+<th>Minutes</th>
+</tr>
+</thead>
+
+<tbody id="history"></tbody>
+
+</table>
+</div>
+
+<div class="chart-box">
+<canvas id="fitnessChart"></canvas>
+</div>
+
+<footer>
+Fitness Tracker Pro • Data Saved in Local Storage
+</footer>
+
+</div>
+
+<script>
+
+let records = JSON.parse(localStorage.getItem("fitnessData")) || [];
+
+function saveData(){
+localStorage.setItem("fitnessData",JSON.stringify(records));
+}
+
+function addData(){
+
+const steps = Number(document.getElementById("steps").value);
+const calories = Number(document.getElementById("calories").value);
+const minutes = Number(document.getElementById("minutes").value);
+const exercise = document.getElementById("exercise").value;
+
+if(steps<=0 || calories<=0 || minutes<=0){
+alert("Please enter valid values.");
+return;
+}
+
+records.push({
+steps,
+calories,
+minutes,
+exercise
+});
+
+saveData();
+
+document.getElementById("steps").value="";
+document.getElementById("calories").value="";
+document.getElementById("minutes").value="";
+
+render();
+}
+
+function render(){
+
+let totalSteps=0;
+let totalCalories=0;
+let totalMinutes=0;
+
+const history=document.getElementById("history");
+history.innerHTML="";
+
+records.forEach(item=>{
+
+totalSteps+=item.steps;
+totalCalories+=item.calories;
+totalMinutes+=item.minutes;
+
+history.innerHTML += `
+<tr>
+<td>${item.exercise}</td>
+<td>${item.steps}</td>
+<td>${item.calories}</td>
+<td>${item.minutes}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("totalSteps").innerText=totalSteps.toLocaleString();
+document.getElementById("totalCalories").innerText=totalCalories;
+document.getElementById("totalMinutes").innerText=totalMinutes;
+
+document.getElementById("stepBar").style.width=
+Math.min((totalSteps/10000)*100,100)+"%";
+
+document.getElementById("calorieBar").style.width=
+Math.min((totalCalories/3000)*100,100)+"%";
+
+document.getElementById("minuteBar").style.width=
+Math.min((totalMinutes/180)*100,100)+"%";
+
+updateChart(totalSteps,totalCalories,totalMinutes);
+}
+
+let chart;
+
+function updateChart(steps,calories,minutes){
+
+const ctx=document.getElementById("fitnessChart");
+
+if(chart){
+chart.destroy();
+}
+
+chart=new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Steps','Calories','Minutes'],
+datasets:[{
+label:'Fitness Progress',
+data:[steps,calories,minutes],
+borderWidth:2
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+labels:{
+color:'white'
+}
+}
+},
+scales:{
+x:{
+ticks:{color:'white'}
+},
+y:{
+ticks:{color:'white'}
+}
+}
+}
+});
+}
+
+render();
+
+const container=document.querySelector(".container");
+
+document.addEventListener("mousemove",(e)=>{
+
+let x=(window.innerWidth/2-e.clientX)/40;
+let y=(window.innerHeight/2-e.clientY)/40;
+
+container.style.transform=
+`rotateY(${x}deg) rotateX(${-y}deg)`;
+
+});
+
+document.addEventListener("mouseleave",()=>{
+container.style.transform="rotateY(0deg) rotateX(0deg)";
+});
+
+</script>
+
+</body>
+</html>
