@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Flashcard App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+}
+
+.card-box{
+    background:rgba(255,255,255,0.95);
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.flashcard{
+    width:100%;
+    height:260px;
+    perspective:1000px;
+    margin-bottom:20px;
+}
+
+.card-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform 0.8s;
+    transform-style:preserve-3d;
+}
+
+.card-inner.flip{
+    transform:rotateY(180deg);
+}
+
+.front,.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    backface-visibility:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.front{
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.back{
+    background:linear-gradient(135deg,#ff6a00,#ee0979);
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    transform:rotateY(180deg);
+}
+
+button{
+    border:none;
+    padding:12px 20px;
+    margin:5px;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+    font-size:15px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.flip-btn{background:#4CAF50;}
+.nav-btn{background:#2196F3;}
+.delete-btn{background:#f44336;}
+.add-btn{background:#9C27B0;}
+.edit-btn{background:#ff9800;}
+
+.counter{
+    margin-top:10px;
+    font-weight:bold;
+    color:#444;
+}
+
+.form{
+    margin-top:25px;
+}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:2px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#667eea;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="card-box">
+
+<h1>📚  Flashcard App</h1>
+
+<div class="flashcard">
+    <div class="card-inner" id="card">
+        <div class="front">
+            <div id="question"></div>
+        </div>
+
+        <div class="back">
+            <div id="answer"></div>
+        </div>
+    </div>
+</div>
+
+<button class="flip-btn" onclick="flipCard()">🔄 Flip Card</button>
+
+<div>
+    <button class="nav-btn" onclick="prevCard()">⬅ Previous</button>
+    <button class="nav-btn" onclick="nextCard()">Next ➡</button>
+    <button class="delete-btn" onclick="deleteCard()">🗑 Delete</button>
+</div>
+
+<div class="counter" id="counter"></div>
+
+<div class="form">
+    <h3>Add / Edit Flashcard</h3>
+
+    <input type="text" id="newQuestion" placeholder="Enter Question">
+
+    <textarea id="newAnswer" placeholder="Enter Answer"></textarea>
+
+    <button class="add-btn" onclick="addCard()">➕ Add Card</button>
+    <button class="edit-btn" onclick="editCard()">✏ Edit Current</button>
+</div>
+
+</div>
+</div>
+
+<script>
+    
+let flashcards = [
+{
+question:"What is Python?",
+answer:"Python is a high-level programming language."
+},
+{
+question:"What is HTML?",
+answer:"HTML is used to create web pages."
+},
+{
+question:"What is CSS?",
+answer:"CSS is used to style web pages."
+}
+];
+
+let currentCard = 0;
+
+function displayCard(){
+    document.getElementById("question").innerText =
+    flashcards[currentCard].question;
+
+    document.getElementById("answer").innerText =
+    flashcards[currentCard].answer;
+
+    document.getElementById("counter").innerText =
+    "Card " + (currentCard + 1) + " of " + flashcards.length;
+
+    document.getElementById("card").classList.remove("flip");
+}
+
+function flipCard(){
+    document.getElementById("card").classList.toggle("flip");
+}
+
+function nextCard(){
+    currentCard = (currentCard + 1) % flashcards.length;
+    displayCard();
+}
+
+function prevCard(){
+    currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+    displayCard();
+}
+
+function addCard(){
+    let q = document.getElementById("newQuestion").value;
+    let a = document.getElementById("newAnswer").value;
+
+    if(q && a){
+        flashcards.push({
+            question:q,
+            answer:a
+        });
+
+        document.getElementById("newQuestion").value="";
+        document.getElementById("newAnswer").value="";
+
+        alert("Flashcard Added!");
+    }
+}
+
+function editCard(){
+    let q = document.getElementById("newQuestion").value;
+    let a = document.getElementById("newAnswer").value;
+
+    if(q && a){
+        flashcards[currentCard] = {
+            question:q,
+            answer:a
+        };
+
+        displayCard();
+        alert("Flashcard Updated!");
+    }
+}
+
+function deleteCard(){
+    if(flashcards.length > 1){
+        flashcards.splice(currentCard,1);
+
+        if(currentCard >= flashcards.length){
+            currentCard = flashcards.length - 1;
+        }
+
+        displayCard();
+    }
+    else{
+        alert("At least one card must remain!");
+    }
+}
+
+displayCard();
+</script>
+
+</body>
+</html>
