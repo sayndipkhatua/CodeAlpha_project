@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Lingua 3D Pro Fixed</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+background:radial-gradient(circle,#2563eb,#020617);
+color:white;
+overflow-x:hidden;
+}
+
+
+.circle{
+position:fixed;
+border-radius:50%;
+filter:blur(50px);
+opacity:.5;
+animation:move 8s infinite alternate;
+}
+
+.c1{
+width:250px;
+height:250px;
+background:#22d3ee;
+top:40px;
+left:40px;
+}
+
+.c2{
+width:300px;
+height:300px;
+background:#a855f7;
+right:30px;
+bottom:30px;
+}
+
+
+@keyframes move{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(100px);
+}
+}
+
+
+
+header{
+
+display:flex;
+justify-content:space-between;
+padding:25px;
+
+}
+
+
+.logo{
+
+font-size:30px;
+font-weight:bold;
+text-shadow:0 0 20px cyan;
+
+}
+
+
+
+.profile{
+
+background:#ffffff22;
+padding:15px 25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+
+}
+
+
+
+
+.container{
+
+width:90%;
+max-width:1200px;
+margin:auto;
+
+}
+
+
+
+.dashboard{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+
+}
+
+
+
+.card{
+
+background:#ffffff18;
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+box-shadow:0 20px 50px #0008;
+transition:.5s;
+
+}
+
+
+
+.card:hover{
+
+transform:
+translateY(-10px)
+rotateX(10deg);
+
+}
+
+
+
+.card h2{
+
+font-size:35px;
+color:#38bdf8;
+
+}
+
+
+
+button{
+
+padding:14px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:linear-gradient(135deg,#06b6d4,#2563eb);
+color:white;
+margin:10px;
+font-size:16px;
+
+}
+
+
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+.nav{
+
+margin:30px 0;
+
+}
+
+
+
+
+.flash-area{
+
+perspective:1000px;
+margin-top:40px;
+
+}
+
+
+
+.flashcard{
+
+width:350px;
+height:220px;
+margin:auto;
+position:relative;
+transform-style:preserve-3d;
+transition:1s;
+cursor:pointer;
+
+}
+
+
+
+.flashcard.flip{
+
+transform:rotateY(180deg);
+
+}
+
+
+
+.side{
+
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:35px;
+border-radius:30px;
+background:linear-gradient(135deg,#1e293b,#334155);
+backface-visibility:hidden;
+
+}
+
+
+
+.back{
+
+transform:rotateY(180deg);
+background:linear-gradient(135deg,#7c3aed,#2563eb);
+
+}
+
+
+
+
+.quiz{
+
+margin-top:40px;
+background:#ffffff15;
+padding:30px;
+border-radius:25px;
+
+}
+
+
+
+.option{
+
+display:block;
+width:100%;
+
+}
+
+
+
+.progress{
+
+height:20px;
+background:#111827;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+
+.progress span{
+
+display:block;
+height:100%;
+width:0%;
+background:cyan;
+
+}
+
+
+
+@media(max-width:600px){
+
+.flashcard{
+
+width:280px;
+height:180px;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+
+
+
+<header>
+
+<div class="logo">
+🌍 Lingua 3D
+</div>
+
+
+<div class="profile">
+
+⭐ XP:
+<span id="xp">0</span>
+
+<br>
+
+Level:
+<span id="level">1</span>
+
+</div>
+
+
+</header>
+
+
+
+<div class="container">
+
+
+<div class="dashboard">
+
+
+<div class="card">
+
+<h2 id="words">
+0
+</h2>
+
+<p>Words Learned</p>
+
+</div>
+
+
+<div class="card">
+
+<h2 id="streak">
+0
+</h2>
+
+<p>Daily Streak</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+🏆
+</h2>
+
+<p>Achievements</p>
+
+</div>
+
+
+</div>
+
+
+<div class="nav">
+
+<button onclick="showFlash()">
+Flashcards
+</button>
+
+<button onclick="showQuiz()">
+Quiz
+</button>
+
+<button onclick="speakWord()">
+🔊 Speak
+</button>
+
+
+</div>
+
+
+
+<div class="flash-area">
+
+
+<div class="flashcard" id="flash">
+
+
+<div class="side">
+
+<span id="word">
+Hello
+</span>
+
+</div>
+
+
+<div class="side back">
+
+<span id="meaning">
+Hola
+</span>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="quiz">
+
+
+<h2>
+Quiz Time
+</h2>
+
+
+<p id="question">
+Hello means?
+</p>
+
+
+<button class="option"></button>
+
+<button class="option"></button>
+
+<button class="option"></button>
+
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+📊 Progress
+</h2>
+
+<br>
+
+<div class="progress">
+
+<span></span>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+const lessons=[
+
+{
+word:"Hello",
+translation:"Hola"
+},
+
+{
+word:"Thank You",
+translation:"Gracias"
+},
+
+{
+word:"Friend",
+translation:"Amigo"
+},
+
+{
+word:"Water",
+translation:"Agua"
+},
+
+{
+word:"House",
+translation:"Casa"
+},
+
+{
+word:"Book",
+translation:"Libro"
+},
+
+{
+word:"Computer",
+translation:"Computadora"
+},
+
+{
+word:"School",
+translation:"Escuela"
+}
+
+];
+
+
+
+let index=0;
+
+
+// FIXED LEVEL SYSTEM
+
+let xp=Number(localStorage.getItem("xp")) || 0;
+
+let level=Number(localStorage.getItem("level"));
+
+if(!level || level<1){
+level=1;
+}
+
+
+let learned=Number(localStorage.getItem("learned")) || 0;
+
+let streak=Number(localStorage.getItem("streak")) || 0;
+
+
+
+const word=document.getElementById("word");
+
+const meaning=document.getElementById("meaning");
+
+const flash=document.getElementById("flash");
+
+const xpText=document.getElementById("xp");
+
+const levelText=document.getElementById("level");
+
+const wordsText=document.getElementById("words");
+
+const streakText=document.getElementById("streak");
+
+
+
+
+function saveData(){
+
+localStorage.setItem("xp",xp);
+
+localStorage.setItem("level",level);
+
+localStorage.setItem("learned",learned);
+
+localStorage.setItem("streak",streak);
+
+}
+
+
+
+
+function updateUI(){
+
+xpText.innerHTML=xp;
+
+levelText.innerHTML=level;
+
+wordsText.innerHTML=learned;
+
+streakText.innerHTML=streak;
+
+}
+
+
+
+function addXP(points){
+
+xp+=points;
+
+
+// FIX LEVEL 0 BUG
+
+while(xp>=level*100){
+
+xp-=level*100;
+
+level++;
+
+alert(
+"🎉 Level Up! Level "+level
+);
+
+}
+
+
+saveData();
+
+updateUI();
+
+}
+
+
+
+
+function loadCard(){
+
+let data=lessons[index];
+
+word.innerHTML=data.word;
+
+meaning.innerHTML=data.translation;
+
+}
+
+
+
+function nextCard(){
+
+index++;
+
+if(index>=lessons.length){
+
+index=0;
+
+}
+
+
+flash.classList.remove("flip");
+
+loadCard();
+
+}
+
+
+
+
+flash.onclick=function(){
+
+flash.classList.toggle("flip");
+
+addXP(5);
+
+learned++;
+
+saveData();
+
+updateUI();
+
+}
+
+
+
+
+flash.ondblclick=function(){
+
+nextCard();
+
+}
+
+
+
+
+function speakWord(){
+
+
+let speech=
+new SpeechSynthesisUtterance(
+lessons[index].word
+);
+
+
+speech.lang="en-US";
+
+speech.rate=.8;
+
+
+speechSynthesis.speak(speech);
+
+
+addXP(2);
+
+
+}
+
+
+
+
+
+function showFlash(){
+
+document.querySelector(".flash-area")
+.style.display="block";
+
+
+document.querySelector(".quiz")
+.style.display="none";
+
+
+}
+
+
+
+function showQuiz(){
+
+document.querySelector(".flash-area")
+.style.display="none";
+
+
+document.querySelector(".quiz")
+.style.display="block";
+
+
+}
+
+
+
+
+
+// QUIZ SYSTEM
+
+
+const quizData=[
+
+{
+q:"Hello means?",
+a:["Hola","Casa","Agua"],
+c:"Hola"
+},
+
+
+{
+q:"Water means?",
+a:["Libro","Agua","Amigo"],
+c:"Agua"
+},
+
+
+{
+q:"Friend means?",
+a:["Amigo","Casa","Gracias"],
+c:"Amigo"
+},
+
+
+{
+q:"Book means?",
+a:["Libro","Hola","Casa"],
+c:"Libro"
+}
+
+];
+
+
+
+let quizIndex=0;
+
+let score=0;
+
+
+
+const question=
+document.getElementById("question");
+
+
+const options=
+document.querySelectorAll(".option");
+
+
+
+
+
+function loadQuiz(){
+
+
+let q=quizData[quizIndex];
+
+
+question.innerHTML=q.q;
+
+
+
+options.forEach((btn,i)=>{
+
+
+btn.innerHTML=q.a[i];
+
+
+btn.onclick=function(){
+
+checkAnswer(btn.innerHTML);
+
+}
+
+
+});
+
+
+}
+
+
+
+
+
+function checkAnswer(ans){
+
+
+let q=quizData[quizIndex];
+
+
+if(ans===q.c){
+
+
+score++;
+
+learned++;
+
+addXP(20);
+
+
+alert("✅ Correct");
+
+
+}
+
+else{
+
+alert(
+"❌ Wrong Answer"
+);
+
+
+}
+
+
+
+quizIndex++;
+
+
+if(quizIndex>=quizData.length){
+
+
+alert(
+"🏆 Score: "+score
+);
+
+
+quizIndex=0;
+
+score=0;
+
+
+}
+
+
+loadQuiz();
+
+
+}
+
+
+
+
+
+function updateProgress(){
+
+
+let bar=
+document.querySelector(
+".progress span"
+);
+
+
+let value=
+(learned/lessons.length)*100;
+
+
+if(value>100)
+value=100;
+
+
+bar.style.width=value+"%";
+
+
+}
+
+
+
+
+
+
+// DAILY STREAK
+
+
+function dailyLogin(){
+
+
+let today=
+new Date().toDateString();
+
+
+let old=
+localStorage.getItem(
+"login"
+);
+
+
+
+if(old!==today){
+
+streak++;
+
+localStorage.setItem(
+"login",
+today
+);
+
+
+saveData();
+
+}
+
+
+
+}
+
+
+
+
+dailyLogin();
+
+updateUI();
+
+loadCard();
+
+loadQuiz();
+
+showFlash();
+
+
+
+setInterval(()=>{
+
+updateProgress();
+
+},1000);
+
+
+// ===============================
+// VOICE TRANSLATION
+// ===============================
+
+
+function speakTranslation(){
+
+
+let text =
+lessons[index].translation;
+
+
+let speech =
+new SpeechSynthesisUtterance(text);
+
+
+speech.lang="es-ES";
+
+speech.rate=.8;
+
+
+speechSynthesis.speak(speech);
+
+
+addXP(3);
+
+
+}
+
+
+
+// ===============================
+// SPEECH PRACTICE
+// ===============================
+
+
+let recognition;
+
+
+if(
+"webkitSpeechRecognition" in window
+){
+
+
+recognition =
+new webkitSpeechRecognition();
+
+
+recognition.continuous=false;
+
+recognition.interimResults=false;
+
+
+
+recognition.onresult=function(e){
+
+
+let result =
+e.results[0][0].transcript
+.toLowerCase();
+
+
+let answer =
+lessons[index]
+.translation
+.toLowerCase();
+
+
+
+if(result.includes(answer)){
+
+
+alert(
+"🎉 Perfect Pronunciation"
+);
+
+
+addXP(30);
+
+
+}
+
+else{
+
+
+alert(
+"Try Again"
+);
+
+
+}
+
+
+};
+
+
+}
+
+
+
+
+
+function speakingPractice(){
+
+
+if(recognition){
+
+
+recognition.lang="es-ES";
+
+
+recognition.start();
+
+
+alert(
+"🎤 Speak Now"
+);
+
+
+}
+
+else{
+
+
+alert(
+"Speech not supported"
+);
+
+
+}
+
+
+}
+
+
+
+// ===============================
+// ACHIEVEMENTS
+// ===============================
+
+
+let badges =
+JSON.parse(
+localStorage.getItem("badges")
+)
+||[];
+
+
+
+function checkAchievements(){
+
+
+if(
+learned>=5 &&
+!badges.includes("Beginner")
+){
+
+
+badges.push(
+"🌱 Beginner"
+);
+
+
+}
+
+
+
+if(
+learned>=20 &&
+!badges.includes("Master")
+){
+
+
+badges.push(
+"🔥 Vocabulary Master"
+);
+
+
+}
+
+
+
+localStorage.setItem(
+"badges",
+JSON.stringify(badges)
+);
+
+
+
+}
+
+
+
+setInterval(
+checkAchievements,
+2000
+);
+
+
+
+
+// ===============================
+// AUTO THEME
+// ===============================
+
+
+let dark=true;
+
+
+function autoTheme(){
+
+
+dark=!dark;
+
+
+if(dark){
+
+
+document.body.style.background=
+"radial-gradient(circle,#2563eb,#020617)";
+
+
+document.body.style.color=
+"white";
+
+
+}
+
+else{
+
+
+document.body.style.background=
+"linear-gradient(135deg,#f8fafc,#94a3b8)";
+
+
+document.body.style.color=
+"#111";
+
+
+}
+
+
+
+}
+
+
+setInterval(
+autoTheme,
+30000
+);
+
+
+
+
+// ===============================
+// FLOATING PARTICLES
+// ===============================
+
+
+for(
+let i=0;i<40;i++
+){
+
+
+let p=
+document.createElement("div");
+
+
+p.style.position="fixed";
+
+p.style.width=
+Math.random()*8+"px";
+
+
+p.style.height=
+p.style.width;
+
+
+p.style.borderRadius="50%";
+
+
+p.style.background="white";
+
+
+p.style.opacity=".3";
+
+
+p.style.left=
+Math.random()*100+"%";
+
+
+p.style.top=
+Math.random()*100+"%";
+
+
+p.style.animation=
+"float 8s infinite";
+
+
+document.body.appendChild(p);
+
+
+}
+
+
+
+let particleCSS=
+document.createElement("style");
+
+
+particleCSS.innerHTML=`
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-300px);
+
+}
+
+}
+
+`;
+
+
+document.head.appendChild(particleCSS);
+
+
+
+
+// ===============================
+// AI CONVERSATION
+// ===============================
+
+
+let aiBox=
+document.createElement("div");
+
+
+aiBox.className="quiz";
+
+
+aiBox.innerHTML=`
+
+<h2>
+🤖 AI Practice
+</h2>
+
+<input id="aiInput"
+placeholder="Write sentence">
+
+
+<button onclick="aiReply()">
+Send
+</button>
+
+
+<p id="reply"></p>
+
+`;
+
+
+
+document.querySelector(".container")
+.appendChild(aiBox);
+
+
+
+
+
+function aiReply(){
+
+
+let replies=[
+
+"Great sentence! Keep learning 🚀",
+
+"Excellent practice ⭐",
+
+"Your vocabulary is improving 🔥",
+
+"Keep speaking everyday 🌍"
+
+];
+
+
+document.getElementById("reply")
+.innerHTML=
+replies[
+Math.floor(
+Math.random()*replies.length
+)
+];
+
+
+addXP(10);
+
+
+}
+
+
+
+
+// ===============================
+// EXPORT DATA
+// ===============================
+
+
+
+function exportProgress(){
+
+
+let data={
+
+XP:xp,
+
+Level:level,
+
+Words:learned,
+
+Streak:streak,
+
+Badges:badges
+
+};
+
+
+
+let file=
+new Blob(
+[
+JSON.stringify(
+data,
+null,
+2
+)
+],
+{
+type:"application/json"
+}
+);
+
+
+
+let link=
+document.createElement("a");
+
+
+link.href=
+URL.createObjectURL(file);
+
+
+link.download=
+"lingua-progress.json";
+
+
+link.click();
+
+
+}
+
+
+
+
+// ===============================
+// KEYBOARD CONTROL
+// ===============================
+
+
+document.addEventListener(
+"keydown",
+e=>{
+
+
+if(e.key==="ArrowRight"){
+
+nextCard();
+
+}
+
+
+if(e.key===" "){
+
+speakWord();
+
+}
+
+
+});
+
+
+
+
+// ===============================
+// ADD EXTRA BUTTONS
+// ===============================
+
+
+let nav=
+document.querySelector(".nav");
+
+
+let voiceBtn=
+document.createElement("button");
+
+
+voiceBtn.innerHTML=
+"🔊 Translation";
+
+
+voiceBtn.onclick=
+speakTranslation;
+
+
+nav.appendChild(voiceBtn);
+
+
+
+let practiceBtn=
+document.createElement("button");
+
+
+practiceBtn.innerHTML=
+"🎤 Practice";
+
+
+practiceBtn.onclick=
+speakingPractice;
+
+
+nav.appendChild(practiceBtn);
+
+
+
+console.log(
+"🌍 Lingua 3D Pro Loaded Successfully"
+);
+
+// ===============================
+// PART 4 - ADVANCED FEATURES
+// ===============================
+
+
+// LANGUAGE SYSTEM
+
+const languageData={
+
+Spanish:[
+["Hello","Hola"],
+["Thank You","Gracias"],
+["Friend","Amigo"],
+["Water","Agua"],
+["House","Casa"]
+],
+
+French:[
+["Hello","Bonjour"],
+["Thank You","Merci"],
+["Friend","Ami"],
+["Water","Eau"],
+["House","Maison"]
+],
+
+German:[
+["Hello","Hallo"],
+["Thank You","Danke"],
+["Friend","Freund"],
+["Water","Wasser"],
+["House","Haus"]
+]
+
+};
+
+
+
+let currentLang="Spanish";
+
+
+
+function changeLanguage(lang){
+
+if(!languageData[lang])
+return;
+
+
+currentLang=lang;
+
+
+lessons.length=0;
+
+
+languageData[lang].forEach(item=>{
+
+
+lessons.push({
+
+word:item[0],
+
+translation:item[1]
+
+});
+
+
+});
+
+
+index=0;
+
+loadCard();
+
+
+alert(
+"Language Changed: "+lang
+);
+
+
+}
+
+
+
+
+
+// ADD LANGUAGE BUTTONS
+
+
+let langBox=document.createElement("div");
+
+langBox.className="nav";
+
+
+langBox.innerHTML=`
+
+<button onclick="changeLanguage('Spanish')">
+🇪🇸 Spanish
+</button>
+
+<button onclick="changeLanguage('French')">
+🇫🇷 French
+</button>
+
+<button onclick="changeLanguage('German')">
+🇩🇪 German
+</button>
+
+`;
+
+
+
+document.querySelector(".container")
+.appendChild(langBox);
+
+
+
+
+
+
+// VOCABULARY SYSTEM
+
+
+const extraWords=[
+
+["Apple","Manzana"],
+["Banana","Platano"],
+["Orange","Naranja"],
+["Milk","Leche"],
+["Bread","Pan"],
+["Rice","Arroz"],
+["Cat","Gato"],
+["Dog","Perro"],
+["Bird","Pajaro"],
+["Tree","Arbol"],
+["Sun","Sol"],
+["Moon","Luna"],
+["Car","Coche"],
+["Bike","Bicicleta"],
+["Computer","Computadora"],
+["Phone","Telefono"],
+["Internet","Internet"],
+["Code","Codigo"]
+
+];
+
+
+
+extraWords.forEach(item=>{
+
+
+lessons.push({
+
+word:item[0],
+
+translation:item[1]
+
+});
+
+
+});
+
+
+
+
+
+// DAILY REWARD
+
+
+function dailyReward(){
+
+
+let today=
+new Date()
+.toDateString();
+
+
+let reward=
+localStorage.getItem(
+"reward"
+);
+
+
+
+if(reward!==today){
+
+
+addXP(100);
+
+
+localStorage.setItem(
+"reward",
+today
+);
+
+
+alert(
+"🎁 Daily Reward +100 XP"
+);
+
+
+}
+
+
+}
+
+
+
+dailyReward();
+
+
+
+
+
+
+// STATISTICS
+
+
+function statistics(){
+
+
+return {
+
+TotalWords:lessons.length,
+
+LearnedWords:learned,
+
+XP:xp,
+
+Level:level,
+
+Streak:streak
+
+};
+
+
+}
+
+
+
+console.table(
+statistics()
+);
+
+
+
+
+
+
+// BADGE PANEL
+
+
+let badgePanel=
+document.createElement("div");
+
+
+badgePanel.className="card";
+
+
+badgePanel.innerHTML=`
+
+<h2>
+🏆 My Badges
+</h2>
+
+<p id="badgeShow">
+No Badge
+</p>
+
+`;
+
+
+
+document.querySelector(".container")
+.appendChild(badgePanel);
+
+
+
+
+
+function showBadges(){
+
+
+let box=
+document.getElementById(
+"badgeShow"
+);
+
+
+
+let list=[];
+
+
+if(learned>=5)
+list.push("🌱 Beginner");
+
+
+if(learned>=20)
+list.push("🔥 Master");
+
+
+if(level>=10)
+list.push("👑 Legend");
+
+
+
+box.innerHTML=
+list.length?
+list.join("<br>"):
+"No Badge";
+
+
+
+}
+
+
+
+setInterval(
+showBadges,
+2000
+);
+
+
+
+
+
+// BACKUP DATA
+
+
+function backupData(){
+
+
+let backup={
+
+xp,
+
+level,
+
+learned,
+
+streak,
+
+date:
+new Date()
+
+};
+
+
+
+localStorage.setItem(
+
+"backup",
+
+JSON.stringify(
+backup
+)
+
+);
+
+
+}
+
+
+
+setInterval(
+backupData,
+5000
+);
+
+
+
+console.log(
+"PART 4 LOADED"
+);
+
+
+// ===============================
+// PART 5 - FINAL UPGRADE
+// ===============================
+
+
+// INSTALL STYLE APP MESSAGE
+
+
+let appBanner=document.createElement("div");
+
+
+appBanner.className="card";
+
+
+appBanner.innerHTML=`
+
+<h2>
+🚀 Lingua 3D Pro
+</h2>
+
+<p>
+Learn languages with 3D flashcards,
+voice practice and AI learning.
+</p>
+
+<button onclick="closeBanner()">
+Start Learning
+</button>
+
+`;
+
+
+
+document.querySelector(".container")
+.prepend(appBanner);
+
+
+
+
+
+function closeBanner(){
+
+appBanner.remove();
+
+addXP(5);
+
+}
+
+
+
+
+
+// STUDY TIMER
+
+
+let studySeconds=
+Number(
+localStorage.getItem("studySeconds")
+)
+||0;
+
+
+
+setInterval(()=>{
+
+
+studySeconds++;
+
+
+localStorage.setItem(
+"studySeconds",
+studySeconds
+);
+
+
+},1000);
+
+
+
+
+
+// SHOW STUDY TIME
+
+
+function showStudyTime(){
+
+
+let minutes=
+Math.floor(
+studySeconds/60
+);
+
+
+
+console.log(
+"Study Time:",
+minutes,
+"minutes"
+);
+
+
+}
+
+
+
+setInterval(
+showStudyTime,
+10000
+);
+
+
+
+
+
+
+// RANDOM MOTIVATION
+
+
+const motivation=[
+
+"🌱 Every word makes you better",
+
+"🔥 Practice creates fluency",
+
+"🚀 Keep learning everyday",
+
+"🌍 Speak with confidence",
+
+"⭐ Your progress matters"
+
+];
+
+
+
+function motivationMessage(){
+
+
+let msg=
+motivation[
+Math.floor(
+Math.random()*motivation.length
+)
+];
+
+
+let box=document.createElement("div");
+
+
+box.className="card";
+
+
+box.innerHTML=
+
+"<h3>"+msg+"</h3>";
+
+
+
+document.querySelector(".container")
+.appendChild(box);
+
+
+
+setTimeout(()=>{
+
+box.remove();
+
+},5000);
+
+
+}
+
+
+
+setInterval(
+motivationMessage,
+60000
+);
+
+
+
+
+
+
+// FULL RESET BUTTON
+
+
+let resetBtn=
+document.createElement("button");
+
+
+
+resetBtn.innerHTML=
+"🗑 Reset Progress";
+
+
+
+resetBtn.onclick=function(){
+
+
+if(confirm("Reset all progress?")){
+
+
+localStorage.clear();
+
+
+location.reload();
+
+
+}
+
+
+};
+
+
+
+document.querySelector(".nav")
+.appendChild(resetBtn);
+
+
+
+
+
+
+// EXPORT BUTTON
+
+
+let exportBtn=
+document.createElement("button");
+
+
+exportBtn.innerHTML=
+"📥 Export Data";
+
+
+exportBtn.onclick=
+exportProgress;
+
+
+document.querySelector(".nav")
+.appendChild(exportBtn);
+
+
+
+
+
+
+// LOADING SCREEN
+
+
+let loader=
+document.createElement("div");
+
+
+loader.id="loader";
+
+
+loader.innerHTML=`
+
+<h1>
+🌍 Loading Lingua 3D...
+</h1>
+
+`;
+
+
+
+loader.style.position="fixed";
+
+loader.style.top="0";
+
+loader.style.left="0";
+
+loader.style.width="100%";
+
+loader.style.height="100%";
+
+loader.style.background="#020617";
+
+loader.style.display="flex";
+
+loader.style.alignItems="center";
+
+loader.style.justifyContent="center";
+
+loader.style.zIndex="9999";
+
+
+
+document.body.appendChild(loader);
+
+
+
+setTimeout(()=>{
+
+
+loader.remove();
+
+
+},2000);
+
+
+
+
+
+
+
+// FINAL CHECK
+
+
+updateUI();
+
+loadCard();
+
+showFlash();
+
+
+console.log(`
+
+🌍 Lingua 3D Pro FINAL VERSION
+
+FEATURES:
+
+✓ 3D Flashcards
+✓ Quiz System
+✓ XP Level System
+✓ Level 0 Fixed
+✓ Voice Learning
+✓ Speech Practice
+✓ Languages
+✓ Vocabulary
+✓ Achievements
+✓ Daily Reward
+✓ Progress Tracking
+✓ AI Practice
+✓ Export Backup
+✓ Reset System
+✓ Mobile Responsive
+
+READY 🚀
+
+`);
+
+
+</script>
+
+
+</body>
+</html>
